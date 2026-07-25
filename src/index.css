@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap");
+@import "tailwindcss";
+
+.spinner-overlay {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.spinner-text-wrapper {
+  position: relative;
+  font-family: "Cinzel Decorative", serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+}
+
+.spinner-text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #5ec8f8;
+  text-shadow: 0 0 10px rgba(94, 200, 248, 0.7);
+}
+
+.spinner-text-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #e83b3b;
+  -webkit-text-stroke: 1.5px #5ec8f8;
+  text-shadow:
+    0 0 14px rgba(232, 59, 59, 0.9),
+    0 0 24px rgba(232, 59, 59, 0.5);
+  animation: spinner-fill-progress 2s ease-in-out infinite;
+}
+
+@keyframes spinner-fill-progress {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 100%;
+  }
+  100% {
+    width: 0%;
+  }
+}
